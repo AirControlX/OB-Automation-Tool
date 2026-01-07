@@ -1,0 +1,21 @@
+# Read a single register
+READ 1
+
+# Write a register and check expected value
+WRITE 10 1 EXPECT 3
+WRITE 11 100 
+WRITE 37 300
+READ 10 EXPECT 2
+EXPECT 20 0
+
+
+# Wait for a register to reach a value ----WAIT_FOR 13 >= 50 500 10   # reg 13 should become >50, timeout 500s, interval 10s
+WAIT_FOR 13 >= 50 500 10   # reg 10 should become 1, timeout 2s, interval 1s
+
+# Read multiple registers (need separate READ commands per register)
+READ 10
+READ 33
+READ 21
+READ 98
+READ 54
+READ 115
